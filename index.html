@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulir Data Pasien</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #172b4d;
+      background: #f3f7fb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 48px 20px;
+      background:
+        radial-gradient(circle at 85% 5%, rgba(32, 161, 151, 0.1), transparent 25rem),
+        #f3f7fb;
+    }
+
+    .page {
+      width: min(100%, 840px);
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #138b83;
+      font-size: 0.75rem;
+      font-weight: 750;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.7rem, 4vw, 2.25rem);
+      letter-spacing: -0.04em;
+    }
+
+    .intro {
+      margin: 10px 0 26px;
+      color: #62728a;
+      line-height: 1.6;
+    }
+
+    .card {
+      overflow: hidden;
+      border: 1px solid #e3eaf1;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 18px 48px rgba(27, 52, 79, 0.08);
+    }
+
+    .card-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 22px 28px;
+      border-bottom: 1px solid #edf1f5;
+    }
+
+    .icon {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 12px;
+      background: #e7f6f4;
+      color: #138b83;
+      font-size: 1.3rem;
+    }
+
+    .card-heading h2 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .card-heading p {
+      margin: 4px 0 0;
+      color: #78869a;
+      font-size: 0.85rem;
+    }
+
+    form {
+      padding: 28px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 21px 20px;
+    }
+
+    .field {
+      min-width: 0;
+    }
+
+    .field-wide {
+      grid-column: 1 / -1;
+    }
+
+    .section-label {
+      grid-column: 1 / -1;
+      margin: 8px 0 -7px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #edf1f5;
+      color: #172b4d;
+      font-size: 0.95rem;
+      font-weight: 750;
+    }
+
+    .tab-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 26px;
+      padding: 6px;
+      border-radius: 12px;
+      background: #f1f5f8;
+    }
+
+    .tab-button {
+      min-height: 48px;
+      padding: 8px 12px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #64748b;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .tab-button[aria-selected="true"] {
+      background: #fff;
+      color: #138b83;
+      box-shadow: 0 2px 8px rgba(27, 52, 79, 0.1);
+    }
+
+    .tab-panel[hidden] {
+      display: none;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #34445c;
+      font-size: 0.875rem;
+      font-weight: 650;
+    }
+
+    .required {
+      color: #d34b52;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 13px;
+      border: 1px solid #d6dee8;
+      border-radius: 9px;
+      outline: none;
+      background: #fff;
+      color: #172b4d;
+      font: inherit;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    textarea {
+      min-height: 94px;
+      resize: vertical;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #9aa6b5;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #15988f;
+      box-shadow: 0 0 0 3px rgba(21, 152, 143, 0.13);
+    }
+
+    input[readonly] {
+      border-color: #d7ece9;
+      background: #f1faf9;
+      color: #147d76;
+      font-weight: 650;
+      cursor: default;
+    }
+
+    .hint {
+      margin: 7px 0 0;
+      color: #7d8a9b;
+      font-size: 0.78rem;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid #edf1f5;
+    }
+
+    .actions-group {
+      display: flex;
+      gap: 12px;
+    }
+
+    button {
+      min-height: 44px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 9px;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .secondary {
+      border: 1px solid #d6dee8;
+      background: #fff;
+      color: #4a5a70;
+    }
+
+    .primary {
+      background: #138b83;
+      color: #fff;
+      box-shadow: 0 5px 12px rgba(19, 139, 131, 0.18);
+    }
+
+    button:hover {
+      filter: brightness(0.96);
+    }
+
+    .notice {
+      display: none;
+      margin-top: 18px;
+      padding: 12px 14px;
+      border-radius: 9px;
+      background: #fff6e5;
+      color: #78571a;
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+
+    .notice.visible {
+      display: block;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 30px 14px;
+      }
+
+      .card-heading,
+      form {
+        padding: 21px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .field-wide {
+        grid-column: auto;
+      }
+
+      .actions {
+        flex-direction: column-reverse;
+      }
+
+      .actions button {
+        width: 100%;
+      }
+
+      .tab-list {
+        gap: 4px;
+        padding: 4px;
+      }
+
+      .tab-button {
+        padding: 7px 4px;
+        font-size: 0.74rem;
+      }
+
+      .actions-group {
+        width: 100%;
+        flex-direction: column-reverse;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <p class="eyebrow">Pendaftaran</p>
+    <h1>Data Pasien</h1>
+    <p class="intro">Isi informasi pasien dengan benar. Umur akan dihitung otomatis dari tanggal lahir.</p>
+
+    <section class="card" aria-labelledby="form-title">
+      <div class="card-heading">
+        <div class="icon" aria-hidden="true">＋</div>
+        <div>
+          <h2 id="form-title">Informasi pasien</h2>
+          <p>Kolom bertanda <span class="required">*</span> wajib diisi</p>
+        </div>
+      </div>
+
+      <form id="patient-form" novalidate>
+        <div class="tab-list" role="tablist" aria-label="Bagian formulir pasien">
+          <button class="tab-button" id="registration-tab" type="button" role="tab" aria-controls="registration-panel" aria-selected="true">Pendaftaran</button>
+          <button class="tab-button" id="patient-tab" type="button" role="tab" aria-controls="patient-panel" aria-selected="false" tabindex="-1">Identitas pasien</button>
+          <button class="tab-button" id="responsible-tab" type="button" role="tab" aria-controls="responsible-panel" aria-selected="false" tabindex="-1">Penanggung jawab</button>
+        </div>
+
+        <section class="tab-panel" id="registration-panel" role="tabpanel" aria-labelledby="registration-tab">
+          <div class="grid">
+            <h3 class="section-label">Informasi pendaftaran</h3>
+            <div class="field">
+              <label for="registration-date">Tanggal pendaftaran <span class="required">*</span></label>
+              <input id="registration-date" name="registrationDate" type="date" placeholder="Pilih tanggal pendaftaran" required>
+              <p class="hint">Tanggal pendaftaran otomatis terisi hari ini.</p>
+            </div>
+
+            <div class="field">
+              <label for="service-unit">Unit pelayanan</label>
+              <select id="service-unit" name="serviceUnit">
+                <option value="" selected disabled>Pilih unit pelayanan</option>
+                <option value="poli-umum">Poli umum</option>
+                <option value="poli-gigi">Poli gigi</option>
+                <option value="poli-anak">Poli anak</option>
+                <option value="poli-penyakit-dalam">Poli penyakit dalam</option>
+                <option value="kia-kb">KIA / KB</option>
+                <option value="ugd">Unit gawat darurat (UGD)</option>
+                <option value="laboratorium">Laboratorium</option>
+                <option value="farmasi">Farmasi</option>
+                <option value="lainnya">Lainnya</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="counter-staff-code">Kode petugas loket</label>
+              <input id="counter-staff-code" name="counterStaffCode" type="text" placeholder="Masukkan kode petugas">
+            </div>
+
+            <div class="field">
+              <label for="counter-staff-name">Nama petugas loket</label>
+              <input id="counter-staff-name" name="counterStaffName" type="text" placeholder="Masukkan nama petugas">
+            </div>
+
+            <div class="field field-wide">
+              <label for="referral-number">Nomor rujukan</label>
+              <input id="referral-number" name="referralNumber" type="text" placeholder="Masukkan nomor rujukan jika ada">
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="patient-panel" role="tabpanel" aria-labelledby="patient-tab" hidden>
+          <div class="grid">
+            <h3 class="section-label">Identitas pasien</h3>
+            <div class="field">
+              <label for="medical-record-number">Nomor rekam medis</label>
+              <input id="medical-record-number" name="medicalRecordNumber" type="text" placeholder="Masukkan nomor rekam medis">
+            </div>
+
+            <div class="field">
+              <label for="full-name">Nama lengkap <span class="required">*</span></label>
+              <input id="full-name" name="fullName" type="text" autocomplete="name" placeholder="Masukkan nama lengkap pasien" required>
+            </div>
+
+            <div class="field">
+              <label for="identity-number">NIK</label>
+              <input id="identity-number" name="identityNumber" type="text" inputmode="numeric" autocomplete="off" maxlength="16" pattern="[0-9]{16}" placeholder="16 digit NIK">
+              <p class="hint">Masukkan 16 digit angka jika tersedia.</p>
+            </div>
+
+            <div class="field">
+              <label for="bpjs-number">Nomor kartu BPJS / Asuransi</label>
+              <input id="bpjs-number" name="bpjsNumber" type="text" inputmode="numeric" autocomplete="off" placeholder="Masukkan nomor BPJS atau asuransi">
+            </div>
+
+            <div class="field">
+              <label for="birth-date">Tanggal lahir <span class="required">*</span></label>
+              <input id="birth-date" name="birthDate" type="date" placeholder="Pilih tanggal lahir pasien" required>
+              <p class="hint">Pilih tanggal lahir pasien.</p>
+            </div>
+
+            <div class="field">
+              <label for="age">Umur</label>
+              <input id="age" name="age" type="text" placeholder="Otomatis dihitung" readonly aria-live="polite">
+              <p class="hint">Dihitung dalam tahun, bulan, dan hari.</p>
+            </div>
+
+            <h3 class="section-label">Alamat pasien</h3>
+            <div class="field">
+              <label for="province">Provinsi</label>
+              <select id="province" name="province" disabled>
+                <option value="">Memuat data provinsi...</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="regency">Kabupaten / kota</label>
+              <select id="regency" name="regency" disabled>
+                <option value="">Pilih provinsi terlebih dahulu</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="district">Kecamatan</label>
+              <select id="district" name="district" disabled>
+                <option value="">Pilih kabupaten / kota terlebih dahulu</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="village">Desa / kelurahan</label>
+              <select id="village" name="village" disabled>
+                <option value="">Pilih kecamatan terlebih dahulu</option>
+              </select>
+            </div>
+
+            <div class="field field-wide">
+              <p class="hint" id="region-status" role="status" aria-live="polite">Data wilayah dimuat dari layanan data administratif Indonesia.</p>
+            </div>
+
+            <div class="field field-wide">
+              <label for="address">Alamat</label>
+              <textarea id="address" name="address" autocomplete="street-address" placeholder="Masukkan alamat pasien"></textarea>
+            </div>
+
+            <h3 class="section-label">Data tambahan pasien</h3>
+            <div class="field">
+              <label for="gender">Jenis kelamin <span class="required">*</span></label>
+              <select id="gender" name="gender" required>
+                <option value="" selected disabled>Pilih jenis kelamin</option>
+                <option value="laki-laki">Laki-laki</option>
+                <option value="perempuan">Perempuan</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="religion">Agama</label>
+              <select id="religion" name="religion">
+                <option value="" selected disabled>Pilih agama</option>
+                <option value="islam">Islam</option>
+                <option value="kristen-protestan">Kristen Protestan</option>
+                <option value="katolik">Katolik</option>
+                <option value="hindu">Hindu</option>
+                <option value="buddha">Buddha</option>
+                <option value="konghucu">Konghucu</option>
+                <option value="kepercayaan">Kepercayaan terhadap Tuhan Yang Maha Esa</option>
+                <option value="lainnya">Lainnya</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="education">Pendidikan terakhir</label>
+              <select id="education" name="education">
+                <option value="" selected disabled>Pilih pendidikan terakhir</option>
+                <option value="tidak-sekolah">Tidak sekolah</option>
+                <option value="sd">SD / sederajat</option>
+                <option value="smp">SMP / sederajat</option>
+                <option value="sma-smk">SMA / SMK / sederajat</option>
+                <option value="d1-d3">Diploma (D1–D3)</option>
+                <option value="s1">Sarjana (S1)</option>
+                <option value="s2">Magister (S2)</option>
+                <option value="s3">Doktor (S3)</option>
+                <option value="lainnya">Lainnya</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="occupation">Pekerjaan</label>
+              <select id="occupation" name="occupation">
+                <option value="" selected disabled>Pilih pekerjaan</option>
+                <option value="pelajar-mahasiswa">Pelajar / mahasiswa</option>
+                <option value="pns">PNS</option>
+                <option value="tni-polri">TNI / Polri</option>
+                <option value="swasta">Pegawai swasta</option>
+                <option value="wiraswasta">Wiraswasta</option>
+                <option value="ibu-rumah-tangga">Ibu rumah tangga</option>
+                <option value="tidak-bekerja">Tidak bekerja</option>
+                <option value="lainnya">Lainnya</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="patient-type">Jenis pasien</label>
+              <select id="patient-type" name="patientType">
+                <option value="" selected disabled>Pilih jenis pasien</option>
+                <option value="umum">Umum</option>
+                <option value="bpjs">BPJS Kesehatan</option>
+                <option value="asuransi-swasta">Asuransi swasta</option>
+                <option value="jaminan-perusahaan">Jaminan perusahaan</option>
+                <option value="lainnya">Lainnya</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="marital-status">Status pernikahan</label>
+              <select id="marital-status" name="maritalStatus">
+                <option value="" selected disabled>Pilih status pernikahan</option>
+                <option value="belum-kawin">Belum kawin</option>
+                <option value="kawin">Kawin</option>
+                <option value="cerai-hidup">Cerai hidup</option>
+                <option value="cerai-mati">Cerai mati</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="phone">Nomor telepon</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Contoh: 081234567890">
+            </div>
+
+            <div class="field">
+              <label for="blood-type">Golongan darah</label>
+              <select id="blood-type" name="bloodType">
+                <option value="" selected disabled>Pilih golongan darah</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="AB">AB</option>
+                <option value="O">O</option>
+                <option value="unknown">Belum diketahui</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="responsible-panel" role="tabpanel" aria-labelledby="responsible-tab" hidden>
+          <div class="grid">
+            <h3 class="section-label">Identitas penanggung jawab pasien</h3>
+            <div class="field field-wide">
+              <label for="responsible-name">Nama lengkap</label>
+              <input id="responsible-name" name="responsibleName" type="text" autocomplete="name" placeholder="Masukkan nama lengkap penanggung jawab">
+            </div>
+
+            <div class="field">
+              <label for="responsible-identity-number">NIK</label>
+              <input id="responsible-identity-number" name="responsibleIdentityNumber" type="text" inputmode="numeric" autocomplete="off" maxlength="16" pattern="[0-9]{16}" placeholder="16 digit NIK penanggung jawab">
+            </div>
+
+            <div class="field">
+              <label for="responsible-birth-date">Tanggal lahir</label>
+              <input id="responsible-birth-date" name="responsibleBirthDate" type="date" placeholder="Pilih tanggal lahir penanggung jawab">
+              <p class="hint">Pilih tanggal lahir penanggung jawab.</p>
+            </div>
+
+            <div class="field field-wide">
+              <label for="responsible-address">Alamat</label>
+              <textarea id="responsible-address" name="responsibleAddress" placeholder="Masukkan alamat penanggung jawab"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="responsible-relationship">Hubungan dengan pasien</label>
+              <select id="responsible-relationship" name="responsibleRelationship">
+                <option value="" selected disabled>Pilih hubungan dengan pasien</option>
+                <option value="orang-tua">Orang tua</option>
+                <option value="suami-istri">Suami / istri</option>
+                <option value="anak">Anak</option>
+                <option value="saudara">Saudara</option>
+                <option value="wali">Wali</option>
+                <option value="keluarga-lain">Keluarga lainnya</option>
+                <option value="lainnya">Lainnya</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <div class="notice" id="form-notice" role="status" aria-live="polite"></div>
+        <div class="actions">
+          <button class="secondary" type="reset">Bersihkan</button>
+          <div class="actions-group">
+            <button class="secondary" id="previous-tab" type="button" hidden>Sebelumnya</button>
+            <button class="primary" id="next-tab" type="button">Berikutnya</button>
+            <button class="primary" id="submit-form" type="submit" hidden>Simpan data pasien</button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const registrationDateInput = document.getElementById("registration-date");
+    const birthDateInput = document.getElementById("birth-date");
+    const ageInput = document.getElementById("age");
+    const patientForm = document.getElementById("patient-form");
+    const notice = document.getElementById("form-notice");
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    const tabPanels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
+    const previousTabButton = document.getElementById("previous-tab");
+    const nextTabButton = document.getElementById("next-tab");
+    const submitButton = document.getElementById("submit-form");
+    let activeTabIndex = 0;
+    const regionStatus = document.getElementById("region-status");
+    const regionSelects = [
+      document.getElementById("province"),
+      document.getElementById("regency"),
+      document.getElementById("district"),
+      document.getElementById("village")
+    ];
+    const regionTypes = ["provinces", "regencies", "districts", "villages"];
+    const regionPlaceholders = [
+      "Pilih provinsi",
+      "Pilih kabupaten / kota",
+      "Pilih kecamatan",
+      "Pilih desa / kelurahan"
+    ];
+    const regionRequests = new Map();
+    const regionApi = "https://www.emsifa.com/api-wilayah-indonesia/api";
+
+    function showTab(index) {
+      activeTabIndex = index;
+      tabs.forEach((tab, tabIndex) => {
+        const selected = tabIndex === index;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        tabPanels[tabIndex].hidden = !selected;
+      });
+
+      previousTabButton.hidden = index === 0;
+      nextTabButton.hidden = index === tabs.length - 1;
+      submitButton.hidden = index !== tabs.length - 1;
+    }
+
+    function validatePanel(index) {
+      const fields = Array.from(tabPanels[index].querySelectorAll("input, select, textarea"));
+      const invalidField = fields.find((field) => !field.checkValidity());
+      if (!invalidField) return true;
+
+      showTab(index);
+      invalidField.reportValidity();
+      invalidField.focus();
+      return false;
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => showTab(index));
+      tab.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        const direction = event.key === "ArrowRight" ? 1 : -1;
+        const nextIndex = (index + direction + tabs.length) % tabs.length;
+        showTab(nextIndex);
+        tabs[nextIndex].focus();
+      });
+    });
+
+    previousTabButton.addEventListener("click", () => showTab(activeTabIndex - 1));
+    nextTabButton.addEventListener("click", () => {
+      if (validatePanel(activeTabIndex)) showTab(activeTabIndex + 1);
+    });
+
+    function setSelectPlaceholder(select, text) {
+      const option = document.createElement("option");
+      option.value = "";
+      option.textContent = text;
+      option.disabled = true;
+      select.replaceChildren(option);
+    }
+
+    async function loadRegionOptions(select, url, placeholder) {
+      const controller = new AbortController();
+      const index = regionSelects.indexOf(select);
+      regionRequests.set(index, controller);
+      setSelectPlaceholder(select, "Memuat pilihan...");
+      select.disabled = true;
+
+      try {
+        const response = await fetch(url, { signal: controller.signal });
+        if (!response.ok) {
+          throw new Error(`Layanan wilayah merespons dengan status ${response.status}.`);
+        }
+
+        const regions = await response.json();
+        if (!Array.isArray(regions) || regions.some((region) => !region.id || !region.name)) {
+          throw new Error("Format data wilayah tidak valid.");
+        }
+
+        setSelectPlaceholder(select, placeholder);
+        for (const region of regions) {
+          const option = document.createElement("option");
+          option.value = String(region.id);
+          option.textContent = region.name;
+          select.append(option);
+        }
+        select.disabled = false;
+        regionStatus.textContent = "";
+      } catch (error) {
+        if (error.name === "AbortError") return;
+        console.error("Gagal memuat data wilayah:", error);
+        setSelectPlaceholder(select, "Data gagal dimuat");
+        regionStatus.textContent = "Data wilayah gagal dimuat. Periksa koneksi internet, lalu pilih ulang wilayah.";
+      } finally {
+        if (regionRequests.get(index) === controller) {
+          regionRequests.delete(index);
+        }
+      }
+    }
+
+    function resetChildRegions(parentIndex) {
+      for (let index = parentIndex + 1; index < regionSelects.length; index += 1) {
+        regionRequests.get(index)?.abort();
+        regionRequests.delete(index);
+        setSelectPlaceholder(regionSelects[index], regionPlaceholders[index]);
+        regionSelects[index].disabled = true;
+      }
+    }
+
+    function toDateInputValue(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function daysInMonth(year, month) {
+      return new Date(year, month + 1, 0).getDate();
+    }
+
+    function addMonthsClamped(date, monthCount) {
+      const monthIndex = date.getMonth() + monthCount;
+      const year = date.getFullYear() + Math.floor(monthIndex / 12);
+      const month = ((monthIndex % 12) + 12) % 12;
+      const day = Math.min(date.getDate(), daysInMonth(year, month));
+      return new Date(year, month, day);
+    }
+
+    function calculateAge(birthDate, today) {
+      let totalMonths =
+        (today.getFullYear() - birthDate.getFullYear()) * 12 +
+        today.getMonth() - birthDate.getMonth();
+      let monthAnchor = addMonthsClamped(birthDate, totalMonths);
+
+      if (monthAnchor > today) {
+        totalMonths -= 1;
+        monthAnchor = addMonthsClamped(birthDate, totalMonths);
+      }
+
+      const todayUtc = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+      const anchorUtc = Date.UTC(
+        monthAnchor.getFullYear(),
+        monthAnchor.getMonth(),
+        monthAnchor.getDate()
+      );
+      const days = Math.floor((todayUtc - anchorUtc) / 86400000);
+      const years = Math.floor(totalMonths / 12);
+      const months = totalMonths % 12;
+
+      return `${years} tahun ${months} bulan ${days} hari`;
+    }
+
+    function updateAge() {
+      if (!birthDateInput.value) {
+        ageInput.value = "";
+        birthDateInput.setCustomValidity("");
+        return;
+      }
+
+      const [year, month, day] = birthDateInput.value.split("-").map(Number);
+      const birthDate = new Date(year, month - 1, day);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      if (birthDate > today) {
+        ageInput.value = "";
+        birthDateInput.setCustomValidity("Tanggal lahir tidak boleh melebihi hari ini.");
+        return;
+      }
+
+      birthDateInput.setCustomValidity("");
+      ageInput.value = calculateAge(birthDate, today);
+    }
+
+    registrationDateInput.value = toDateInputValue(new Date());
+    registrationDateInput.defaultValue = registrationDateInput.value;
+    birthDateInput.max = toDateInputValue(new Date());
+    birthDateInput.addEventListener("input", updateAge);
+
+    regionSelects.forEach((select, index) => {
+      select.addEventListener("change", () => {
+        resetChildRegions(index);
+        if (index >= regionSelects.length - 1 || !select.value) return;
+
+        const childIndex = index + 1;
+        const url = `${regionApi}/${regionTypes[childIndex]}/${encodeURIComponent(select.value)}.json`;
+        loadRegionOptions(regionSelects[childIndex], url, regionPlaceholders[childIndex]);
+      });
+    });
+
+    loadRegionOptions(
+      regionSelects[0],
+      `${regionApi}/${regionTypes[0]}.json`,
+      regionPlaceholders[0]
+    );
+
+    patientForm.addEventListener("reset", () => {
+      window.setTimeout(() => {
+        showTab(0);
+        updateAge();
+        resetChildRegions(0);
+        regionSelects[0].value = "";
+        regionStatus.textContent = "";
+        notice.classList.remove("visible");
+        notice.textContent = "";
+      });
+    });
+
+    patientForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      updateAge();
+      for (let index = 0; index < tabPanels.length; index += 1) {
+        if (!validatePanel(index)) return;
+      }
+
+      notice.textContent = "Data telah divalidasi, tetapi belum tersimpan karena formulir ini belum terhubung ke server.";
+      notice.classList.add("visible");
+    });
+  </script>
+</body>
+</html>
